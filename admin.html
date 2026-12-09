@@ -915,7 +915,7 @@ body,html{font-family:'DM Sans',sans-serif}
                 <div class="grid-3">
                     <div class="form-group"><label><i class="fa-solid fa-city" style="color: #10b981;"></i> <span id="lblClientVille">Ville :</span></label><input type="text" id="clientVille" required placeholder="ex: Douala"></div>
                     <div class="form-group"><label><i class="fa-solid fa-map-pin" style="color: #10b981;"></i> <span id="lblClientCp">Code postal :</span></label><input type="text" id="clientCp" placeholder="ex: 00237"></div>
-                    <div class="form-group"><label><i class="fa-solid fa-road" style="color: #10b981;"></i> <span id="lblClientRue">Rue & Numéro :</span></label><input type="text" id="clientRue" required placeholder="ex: Boulevard Akwa"></div>
+                    <div class="form-group"><label><i class="fa-solid fa-road" style="color: #10b981;"></i> <span id="lblClientRue">Rue & Numéro :</span></label><input type="text" id="clientRue" placeholder="ex: Boulevard Akwa"></div>
                 </div>
                 <div class="grid-2">
                     <div class="form-group"><label><i class="fa-solid fa-map" style="color: #10b981;"></i> <span id="lblClientQuartier">Quartier :</span></label><input type="text" id="clientQuartier" placeholder="ex: Akwa"></div>
@@ -1268,6 +1268,7 @@ body,html{font-family:'DM Sans',sans-serif}
             btnSave: ['Enregistrer la fiche', 'Save sheet', 'Blatt speichern', 'Guardar ficha', 'Salva scheda', 'Zapisz kartę', 'Salvar ficha'],
             saving: ['Enregistrement en cours...', 'Saving...', 'Wird gespeichert...', 'Guardando...', 'Salvataggio in corso...', 'Zapisywanie...', 'Salvando...'],
             saveOk: ['Fiche enregistrée avec succès !', 'Sheet saved successfully!', 'Blatt erfolgreich gespeichert!', '¡Ficha guardada con éxito!', 'Scheda salvata con successo!', 'Karta zapisana pomyślnie!', 'Ficha salva com sucesso!'],
+            errAddr: ["Adresse incomplète ({0}) : renseignez au moins la rue, le code postal, le quartier ou le repère.", 'Incomplete address ({0}): fill in at least the street, postal code, district or landmark.', 'Unvollständige Adresse ({0}): Straße, PLZ, Viertel oder Orientierungspunkt angeben.', 'Dirección incompleta ({0}): indique al menos calle, código postal, barrio o punto de referencia.', 'Indirizzo incompleto ({0}): indica almeno via, CAP, quartiere o punto di riferimento.', 'Niepełny adres ({0}): podaj co najmniej ulicę, kod pocztowy, dzielnicę lub punkt orientacyjny.', 'Endereço incompleto ({0}): informe pelo menos rua, código postal, bairro ou ponto de referência.'],
             errSave: ["Erreur lors de l'enregistrement : {0}", 'Error while saving: {0}', 'Fehler beim Speichern: {0}', 'Error al guardar: {0}', 'Errore durante il salvataggio: {0}', 'Błąd podczas zapisu: {0}', 'Erro ao salvar: {0}'],
 
             'st_REGISTERED': ['ENREGISTRÉ', 'REGISTERED', 'REGISTRIERT', 'REGISTRADO', 'REGISTRATO', 'ZAREJESTROWANA', 'REGISTRADO'],
@@ -2743,6 +2744,14 @@ body,html{font-family:'DM Sans',sans-serif}
                 endLon: document.getElementById('endLon').value.trim(),
                 photoColis: (document.getElementById('colisPhotoUrl').value || '').trim()
             };
+
+            // Adresse : (rue et/ou code postal) OU (quartier et/ou repère) — un seul groupe suffit
+            for (const [pre, label] of [['expediteur', 'Expéditeur'], ['client', 'Destinataire']]) {
+                if (!(formData[pre + 'Rue'] || formData[pre + 'Cp'] || formData[pre + 'Quartier'] || formData[pre + 'Repere'])) {
+                    alert(t('errAddr', label));
+                    return;
+                }
+            }
 
             const btn = document.getElementById('btnSaveSubmit');
             const icon = document.getElementById('saveBtnIcon');
