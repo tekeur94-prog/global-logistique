@@ -1109,7 +1109,7 @@ body,html{font-family:'DM Sans',sans-serif}
         setInterval(function () { if (document.visibilityState === 'visible') clearPushNotifications(); }, 3000);
         clearPushNotifications();
 
-        const VAPID_PUBLIC_KEY = 'VOTRE_CLE_VAPID_PUBLIQUE'; // optionnel : seulement pour les notifications push
+        const VAPID_PUBLIC_KEY = 'BECbItn83JVNaZc_eiGjycrEliK3T8te4FUiZDSDt7xX-yxe4ueaUm5ho4nH5rLrt41QyHb8DkTksVT9bY8uHXk'; // optionnel : seulement pour les notifications push
         function urlBase64ToUint8Array(base64String) {
             const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
             const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
